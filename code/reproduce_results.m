@@ -1,6 +1,6 @@
 function reproduce_results(T_max)
     l = 10;
-    n = 200;
+    n = 199;
     dx = 2 * l / n;
     tau = 0.03;
     g = 1;
@@ -16,11 +16,14 @@ function reproduce_results(T_max)
 
     [u, h, q, v] = shallowWater(dx, l, tau, T_max, u0, h0, q0, v0, H, g);
 
+    figure('Position', [100, 100, 900, 420]);
+
     subplot(1, 2, 1);
     plot(x, u(:, end));
     xlabel('x');
     ylabel('u');
     title(sprintf('u at t = %.2f', T_max));
+    axis square; % <-- Rend le 1er graphique carré
 
     subplot(1, 2, 2);
     plot(x, h(:, end) + H);
@@ -30,6 +33,7 @@ function reproduce_results(T_max)
     ylabel('h + H');
     title(sprintf('h + H at t = %.2f', T_max));
     hold off;
+    axis square; % <-- Rend le 2e graphique carré
 end
 
 function results = q(x, bc)
