@@ -4,8 +4,8 @@ function hump(T_max)
     dx = 2 * l / n;
     tau = 0.03;
     g = 1;
-    bc = 0.2;
-    lc = 2;
+    bc = 0.4;
+    lc = 8;
     u0 = ones(n+1, 1);
     h0 = ones(n+1, 1);
 
